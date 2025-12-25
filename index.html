@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bubsi Battle Pass</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <div class="header-inner">
+        <div class="title-wrap">
+          <div class="kicker">BB PRESENTEERT</div>
+          <h1 class="page-title" id="pageTitle">Bubsi's Battle Pass</h1>
+          <div class="sub" id="pageSub">
+            Elke week opent een nieuwe tile. Klik op een tile voor meer informatie
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button class="btn" id="jumpNextBtn" type="button">Scroll to Next Reveal</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="track-shell">
+        <div class="track-top">
+          <div class="track-label">Battle Pass</div>
+          <div class="track-hint" id="trackHint">CET</div>
+        </div>
+
+        <div class="track" id="track">
+          <div class="track-row" id="trackRow"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Hidden file picker (reused for all tiles) -->
+    <input
+      id="filePicker"
+      type="file"
+      accept="image/*"
+      style="display:none"
+    />
+
+    <!-- Modal -->
+    <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-head">
+          <div>
+            <div class="modal-kicker" id="modalKicker">Tile</div>
+            <div class="modal-title" id="modalTitle">Details</div>
+          </div>
+          <button class="icon-btn" id="modalCloseBtn" aria-label="Close" type="button">✕</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="modal-preview" id="modalPreview"></div>
+          <div class="modal-meta">
+            <div class="meta-row">
+              <span class="meta-label">When</span>
+              <span class="meta-value" id="modalRarity">—</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Reveal time</span>
+              <span class="meta-value" id="modalReveal">—</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Status</span>
+              <span class="meta-value" id="modalStatus">—</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-foot">
+          <button class="btn ghost" id="modalClose2Btn" type="button">Close</button>
+          <button class="btn" id="modalUploadBtn" type="button">Upload / Replace Image</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
